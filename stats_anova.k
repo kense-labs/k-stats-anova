@@ -1,7 +1,7 @@
 namespace stats_anova;
 
 import std;
-import .internal.core;
+import .internal.stats_anova_core;
 
 struct AnovaResult {
     ok:         bool = false,
@@ -27,14 +27,14 @@ fn compare_groups(g1: const f64[:], g2: const f64[:], g3: const f64[:]) -> Anova
     if n1 < 1 || n2 < 1 || n3 < 1 || total <= 3 {
         return AnovaResult { ok: false, rc: 1, .. };
     }
-    let m1 = core::group_mean(g1);
-    let m2 = core::group_mean(g2);
-    let m3 = core::group_mean(g3);
+    let m1 = stats_anova_core::group_mean(g1);
+    let m2 = stats_anova_core::group_mean(g2);
+    let m3 = stats_anova_core::group_mean(g3);
     let grand = ((n1 * 1.0) * m1 + (n2 * 1.0) * m2 + (n3 * 1.0) * m3) / (total * 1.0);
     let ssb = (n1 * 1.0) * (m1 - grand) * (m1 - grand)
             + (n2 * 1.0) * (m2 - grand) * (m2 - grand)
             + (n3 * 1.0) * (m3 - grand) * (m3 - grand);
-    let ssw = core::group_ssw(g1, m1) + core::group_ssw(g2, m2) + core::group_ssw(g3, m3);
+    let ssw = stats_anova_core::group_ssw(g1, m1) + stats_anova_core::group_ssw(g2, m2) + stats_anova_core::group_ssw(g3, m3);
     if ssw <= 1.0e-14 {
         return AnovaResult { ok: false, rc: 2, df_between: 2, df_within: total - 3, ssb: ssb, ssw: 0.0, f_stat: 0.0 };
     }

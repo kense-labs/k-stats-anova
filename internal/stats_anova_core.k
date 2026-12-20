@@ -1,4 +1,4 @@
-namespace core;
+namespace stats_anova_core;
 
 import std;
 
