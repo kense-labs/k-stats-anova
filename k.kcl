@@ -1,6 +1,6 @@
 package {
     name = "stats_anova"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1651 K 方差分析 (科学计算与智能 / 概率与统计)"

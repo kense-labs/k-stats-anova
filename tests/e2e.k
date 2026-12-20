@@ -19,5 +19,11 @@ fn main() {
     let s3 = [4.0];
     let r2 = stats_anova::compare_groups(s1[..], s2[..], s3[..]);
     assert(r2.ok && r2.df_within == 1);
+
+    let one = [1.0];
+    let b1 = stats_anova::compare_groups(one[..], one[..], one[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(stats_anova::anova_diagnostic(0) == "ok");
+    assert(stats_anova::anova_diagnostic(1) == "need non-empty groups with total samples > 3");
     print("E2E OK");
 }
