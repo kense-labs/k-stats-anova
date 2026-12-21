@@ -13,13 +13,13 @@ struct AnovaResult {
     f_stat:     f64  = 0.0,
 }
 
-fn anova_diagnostic(rc: i64) -> const u8[:] {
+inline fn anova_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "need non-empty groups with total samples > 3"; }
     return "zero within-group sum of squares";
 }
 
-fn compare_groups(g1: const f64[:], g2: const f64[:], g3: const f64[:]) -> AnovaResult {
+inline fn compare_groups(g1: const f64[:], g2: const f64[:], g3: const f64[:]) -> AnovaResult {
     let n1 = g1.len;
     let n2 = g2.len;
     let n3 = g3.len;
